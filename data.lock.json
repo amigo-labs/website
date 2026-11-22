@@ -10,8 +10,8 @@
       "hash": "5f416732ae80e276"
     },
     "krake": {
-      "release": "v0.1.10",
-      "hash": "3b2e9da55c81d26c"
+      "release": "v0.1.13",
+      "hash": "82e0dadb180147fd"
     },
     "native": {
       "release": "typst@0.4.0",
@@ -19,7 +19,7 @@
     },
     "sofarr": {
       "release": "v1.3.0",
-      "hash": "aad6a8077a9f4162"
+      "hash": "782bfb3feb6af334"
     },
     "trommel": {
       "release": null,
