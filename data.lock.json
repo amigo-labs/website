@@ -2,16 +2,16 @@
   "$comment": "Written by `node scripts/fetch-data.ts --lock` (site.yml, refresh). A change here is a push, and Cloudflare rebuilds the site.",
   "projects": {
     "pincel": {
-      "release": "v1.20.0",
-      "hash": "21fd2de3f3be24b1"
+      "release": "v1.21.0",
+      "hash": "d051ace93bee681c"
     },
     "blinzel": {
       "release": "v1.9.0",
       "hash": "5f416732ae80e276"
     },
     "krake": {
-      "release": "v0.1.16",
-      "hash": "7cb755793f5350f9"
+      "release": "v0.1.17",
+      "hash": "8974171b9ffcd55c"
     },
     "native": {
       "release": "typst@0.4.0",
