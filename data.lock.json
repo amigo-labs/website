@@ -3,27 +3,27 @@
   "projects": {
     "pincel": {
       "release": "v1.21.0",
-      "hash": "d051ace93bee681c"
+      "hash": "6cd6ed59295c2dfa"
     },
     "blinzel": {
       "release": "v1.9.0",
-      "hash": "5f416732ae80e276"
+      "hash": "2078dca0785b9e2d"
     },
     "krake": {
       "release": "v0.1.18",
-      "hash": "95f69809cb08838d"
+      "hash": "4314b12794287d79"
     },
     "native": {
       "release": "typst@0.4.0",
-      "hash": "06a8a720370a4642"
+      "hash": "acc4e6abd9c502af"
     },
     "sofarr": {
       "release": "v1.4.0",
-      "hash": "d2c3106344750f65"
+      "hash": "b3abbf5d654b7375"
     },
     "trommel": {
       "release": null,
-      "hash": "6b091b1c1db3f062"
+      "hash": "d07023aba63b5fc2"
     },
     "neoforo": {
       "release": null,
