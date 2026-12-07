@@ -139,10 +139,22 @@ async function fetchReleases(repo: string, tagPattern: string | undefined): Prom
       date: r.published_at!,
       url: r.html_url,
       prerelease: r.prerelease,
-      body: r.body ?? '',
+      body: renamedLinks(r.body ?? ''),
       assets: r.assets.map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size })),
     }))
     .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/**
+ * The repositories dropped their `amigo-` prefix (amigo-labs/amigo-pincel is
+ * amigo-labs/pincel). Release notes written before that still link the old
+ * names; point them at the current repositories of the site's projects.
+ */
+let siteRepos: Set<string> = new Set();
+function renamedLinks(text: string): string {
+  return text.replace(/github\.com\/([\w.-]+)\/amigo-([\w.-]+)/g, (link, owner: string, name: string) =>
+    siteRepos.has(`${owner}/${name}`) ? `github.com/${owner}/${name}` : link,
+  );
 }
 
 /** Copies a file from the project's docs/site/ to public/p/<slug>/ and returns its site URL. */
@@ -222,6 +234,7 @@ async function loadProject(repo: string): Promise<Project | undefined> {
 async function main() {
   const config = JSON.parse(await readFile(join(root, 'projects.json'), 'utf8')) as { repositories: string[] };
   const repos = only ? [only] : config.repositories;
+  siteRepos = new Set(config.repositories);
   if (!only) await rm(join(root, 'public', 'p'), { recursive: true, force: true });
 
   const projects: Project[] = [];
