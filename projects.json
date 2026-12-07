@@ -1,12 +1,12 @@
 {
   "$comment": "Repositories shown on the site, in this order. Each one keeps its own content in docs/site/project.yml (docs/project-data.md).",
   "repositories": [
-    "amigo-labs/amigo-pincel",
-    "amigo-labs/amigo-blinzel",
-    "amigo-labs/amigo-krake",
-    "amigo-labs/amigo-native",
-    "amigo-labs/amigo-sofarr",
-    "amigo-labs/amigo-trommel",
-    "amigo-labs/amigo-neoforo"
+    "amigo-labs/pincel",
+    "amigo-labs/blinzel",
+    "amigo-labs/krake",
+    "amigo-labs/native",
+    "amigo-labs/sofarr",
+    "amigo-labs/trommel",
+    "amigo-labs/neoforo"
   ]
 }

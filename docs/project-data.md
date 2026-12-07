@@ -157,8 +157,8 @@ mark as their icon, generated, never drawn by hand:
 
 ```bash
 # in amigo-labs/website, next to the project checkout
-pnpm monogram amigo-labs/amigo-pincel --out ../amigo-pincel/assets/brand \
-  --tauri ../amigo-pincel/src-tauri/icons
+pnpm monogram amigo-labs/pincel --out ../pincel/assets/brand \
+  --tauri ../pincel/src-tauri/icons
 ```
 
 This writes `assets/brand/` (commit it): `monogram.svg` and
@@ -183,8 +183,8 @@ owns is its `accent`. The theme files are generated, never edited by hand:
 
 ```bash
 # in amigo-labs/website, next to the project checkout
-pnpm theme amigo-labs/amigo-pincel --out ../amigo-pincel/ui/src/theme
-pnpm theme amigo-labs/amigo-blinzel --rust ../amigo-blinzel/crates/blinzel-ui/src/theme.rs
+pnpm theme amigo-labs/pincel --out ../pincel/ui/src/theme
+pnpm theme amigo-labs/blinzel --rust ../blinzel/crates/blinzel-ui/src/theme.rs
 ```
 
 `--out` writes `tokens.css` (every token as a `--am-*` custom property, dark
@@ -207,7 +207,7 @@ Every project README starts with the same header: the monogram, the name and
 one row of badges.
 
 ```bash
-pnpm readme-header amigo-labs/amigo-pincel --write ../amigo-pincel/README.md
+pnpm readme-header amigo-labs/pincel --write ../pincel/README.md
 ```
 
 The block sits between `<!-- amigo-labs header … -->` markers; rerunning the
