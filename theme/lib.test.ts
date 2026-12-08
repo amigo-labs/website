@@ -15,7 +15,6 @@ const ACCENTS = {
   pincel: '#29adff',
   sofarr: '#2bd67b',
   blinzel: '#ff4757',
-  neoforo: '#f062c0',
   trommel: '#a66cff',
   navy: '#1b2a6b',
   pale: '#fdf6c8',
