@@ -10,8 +10,8 @@
       "hash": "bde0cc9983f3565c"
     },
     "krake": {
-      "release": "v0.1.19",
-      "hash": "c6ec634a0d9f24e2"
+      "release": "v0.1.20",
+      "hash": "ebc235c270348ada"
     },
     "native": {
       "release": "typst@0.4.0",
