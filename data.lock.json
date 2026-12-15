@@ -10,16 +10,16 @@
       "hash": "37f86105cfa90edf"
     },
     "krake": {
-      "release": "v0.1.20",
-      "hash": "ebc235c270348ada"
+      "release": "v0.1.22",
+      "hash": "1a0da3c82e7850d6"
     },
     "native": {
       "release": "typst@0.4.0",
       "hash": "fa332b9d6a0f5c63"
     },
     "sofarr": {
-      "release": "v1.4.0",
-      "hash": "a8ff42ffcca6bc34"
+      "release": "v1.5.0",
+      "hash": "cea44fc3faae2b61"
     },
     "trommel": {
       "release": "v0.2.0",
