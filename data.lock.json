@@ -6,12 +6,12 @@
       "hash": "05ddbd3ad341e7d1"
     },
     "blinzel": {
-      "release": "v1.9.1",
-      "hash": "37f86105cfa90edf"
+      "release": "v1.9.2",
+      "hash": "cfae8dd0de7fed88"
     },
     "krake": {
-      "release": "v0.1.22",
-      "hash": "1a0da3c82e7850d6"
+      "release": "v0.1.23",
+      "hash": "798273d3f2937330"
     },
     "native": {
       "release": "typst@0.4.0",
