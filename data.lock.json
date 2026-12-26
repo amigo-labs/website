@@ -14,8 +14,8 @@
       "hash": "798273d3f2937330"
     },
     "native": {
-      "release": "typst@0.4.0",
-      "hash": "8d16e399802ba9f8"
+      "release": "slugify@0.4.1",
+      "hash": "a8d43cff8062bea0"
     },
     "sofarr": {
       "release": "v1.5.0",
