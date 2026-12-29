@@ -15,7 +15,7 @@
     },
     "native": {
       "release": "slugify@0.4.1",
-      "hash": "a8d43cff8062bea0"
+      "hash": "6d5a204757c5416e"
     },
     "sofarr": {
       "release": "v1.5.0",
