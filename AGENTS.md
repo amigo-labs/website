@@ -28,7 +28,7 @@ pnpm data            # fetch project data from GitHub; needed once before dev an
 pnpm data:local      # the same from ../<repo> checkouts, releases through the gh CLI
 pnpm dev
 pnpm check           # astro check
-pnpm test            # theme contrast tests
+pnpm test            # theme contrast, data fetching, release anchors
 pnpm build           # fetch, then build to dist/; build:local uses the checkouts
 ```
 
@@ -39,6 +39,7 @@ pnpm build           # fetch, then build to dist/; build:local uses the checkout
 - Cloudflare Workers Builds builds and deploys every push to `main` and makes a preview for other branches (`wrangler.toml`). There are no Cloudflare credentials in GitHub.
 - `.github/workflows/site.yml` checks pushes and pull requests. Every 15 minutes its `refresh` job fetches the project data and commits `data.lock.json` to `main` when something changed; that push triggers the deployment.
 - **On `main`, one invalid project stops the whole site.** `fetch-data.ts` exits with an error, so neither the refresh nor the Cloudflare build goes through until that project is fixed.
+- A failed Cloudflare build is not repeated: the lock already names the new data, so the refresh sees no change. Retry it in the Cloudflare dashboard, or the site keeps its old data until the next push.
 
 ## Changes here that affect the projects
 

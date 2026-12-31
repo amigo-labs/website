@@ -27,6 +27,7 @@ export const GET: APIRoute = ({ site }) => {
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>${base}/releases.xml</id>
   <title>amigo-labs releases</title>
+  <author><name>amigo-labs</name></author>
   <link href="${base}/releases/"/>
   <link rel="self" href="${base}/releases.xml"/>
   <updated>${updated}</updated>
