@@ -62,6 +62,11 @@ export function checksumAsset(p: Project): ReleaseAsset | undefined {
   return name ? latestRelease(p)?.assets.find((a) => a.name === name) : undefined;
 }
 
+/** The `id` of a release: its tag, with the project in front on the page that lists every project's. */
+export function releaseAnchor(slug: string, tag: string, combined: boolean): string {
+  return combined ? `${slug}-${tag}` : tag;
+}
+
 /**
  * Release notes as HTML. release-please starts the body with its own
  * "## [1.7.0](compare-link) (date)" heading; the page shows version and
