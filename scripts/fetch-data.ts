@@ -39,6 +39,7 @@ import {
   type Release,
 } from '../src/lib/schema.ts';
 import { defaultMonogram } from '../src/lib/monogram.ts';
+import { http } from './http.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -59,24 +60,12 @@ const SITE_DIR = 'docs/site';
 
 class DataError extends Error {}
 
-async function http(url: string, api = false): Promise<Response> {
-  const headers: Record<string, string> = { 'user-agent': 'amigo-labs-website' };
-  if (api) {
-    headers.accept = 'application/vnd.github+json';
-    headers['x-github-api-version'] = '2022-11-28';
-    if (token) headers.authorization = `Bearer ${token}`;
-  }
-  for (let attempt = 0; ; attempt++) {
-    const res = await fetch(url, { headers });
-    if (res.status === 401 && headers.authorization) {
-      console.warn('warn: GITHUB_TOKEN was refused, continuing without it');
-      delete headers.authorization;
-      continue;
-    }
-    if (res.status < 500 || attempt === 2) return res;
-    await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
-  }
-}
+/** GitHub API headers, with the token when there is one. */
+const apiHeaders: Record<string, string> = {
+  accept: 'application/vnd.github+json',
+  'x-github-api-version': '2022-11-28',
+  ...(token ? { authorization: `Bearer ${token}` } : {}),
+};
 
 /** Reads a file of a repository: from the local checkout if there is one, else from GitHub. */
 async function readRepoFile(repo: string, path: string): Promise<Buffer | undefined> {
@@ -103,9 +92,18 @@ function validate<T>(schema: z.ZodType<T>, value: unknown, where: string): T {
   return result.data;
 }
 
-function parseData(buf: Buffer, path: string): unknown {
+function parseData(buf: Buffer, where: string): unknown {
   const text = buf.toString('utf8');
-  return path.endsWith('.json') ? JSON.parse(text) : parseYaml(text);
+  try {
+    return where.endsWith('.json') ? JSON.parse(text) : parseYaml(text);
+  } catch (e) {
+    throw new DataError(`${where} is not valid:\n  ${(e as Error).message}`);
+  }
+}
+
+/** Parses and checks one YAML or JSON file; `where` names it in the error, repository first. */
+function load<T>(schema: z.ZodType<T>, buf: Buffer, where: string): T {
+  return validate(schema, parseData(buf, where), where);
 }
 
 async function fetchReleases(repo: string, tagPattern: string | undefined): Promise<Release[]> {
@@ -116,7 +114,7 @@ async function fetchReleases(repo: string, tagPattern: string | undefined): Prom
     const { stdout } = await promisify(execFile)('gh', ['api', path], { maxBuffer: 64 * 1024 * 1024 });
     json = JSON.parse(stdout);
   } else {
-    const res = await http(`https://api.github.com/${path}`, true);
+    const res = await http(`https://api.github.com/${path}`, { headers: apiHeaders });
     if (!res.ok) throw new DataError(`${repo}: releases: HTTP ${res.status} ${await res.text()}`);
     json = await res.json();
   }
@@ -176,20 +174,20 @@ async function loadProject(repo: string): Promise<Project | undefined> {
     console.warn(`warn: ${msg}`);
     return undefined;
   }
-  const file = validate(ProjectFile, parseData(buf, 'project.yml'), `${repo}/${SITE_DIR}/project.yml`);
+  const file = load(ProjectFile, buf, `${repo}/${SITE_DIR}/project.yml`);
 
   const benchmarks: Benchmark[] = [];
   for (const rel of file.benchmarks) {
     const b = await readRepoFile(repo, `${SITE_DIR}/${rel}`);
     if (!b) throw new DataError(`${repo}: ${SITE_DIR}/${rel} is named in project.yml but does not exist`);
-    benchmarks.push(validate(BenchmarkFile, parseData(b, rel), `${repo}/${SITE_DIR}/${rel}`));
+    benchmarks.push(load(BenchmarkFile, b, `${repo}/${SITE_DIR}/${rel}`));
   }
 
   let catalog: Project['catalog'];
   if (file.catalog) {
     const c = await readRepoFile(repo, file.catalog);
     if (!c) throw new DataError(`${repo}: ${file.catalog} is named in project.yml but does not exist`);
-    catalog = validate(CatalogFile, parseData(c, file.catalog), `${repo}/${file.catalog}`).packages;
+    catalog = load(CatalogFile, c, `${repo}/${file.catalog}`).packages;
   }
 
   const icon = file.icon ? await copyAsset(repo, file.slug, file.icon) : undefined;
