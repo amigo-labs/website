@@ -22,11 +22,11 @@ const t = ui(locale);
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('.cmd .copy').forEach((btn) => {
+    const label = btn.textContent;
     btn.addEventListener('click', async () => {
       const code = btn.parentElement?.querySelector('code')?.textContent ?? '';
       try {
         await navigator.clipboard.writeText(code);
-        const label = btn.textContent;
         btn.textContent = btn.dataset.copied ?? label;
         setTimeout(() => (btn.textContent = label), 1500);
       } catch {
