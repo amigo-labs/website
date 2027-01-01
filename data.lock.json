@@ -2,8 +2,8 @@
   "$comment": "Written by `node scripts/fetch-data.ts --lock` (site.yml, refresh). A change here is a push, and Cloudflare rebuilds the site.",
   "projects": {
     "pincel": {
-      "release": "v1.22.0",
-      "hash": "05ddbd3ad341e7d1"
+      "release": "v1.23.1",
+      "hash": "ee9fc1209bc87296"
     },
     "blinzel": {
       "release": "v1.9.2",
@@ -15,15 +15,15 @@
     },
     "native": {
       "release": "slugify@0.4.1",
-      "hash": "6d5a204757c5416e"
+      "hash": "d2826e9da599b531"
     },
     "sofarr": {
       "release": "v1.5.0",
       "hash": "cea44fc3faae2b61"
     },
     "trommel": {
-      "release": "v0.2.0",
-      "hash": "af5576ab098a67bb"
+      "release": "v0.2.1",
+      "hash": "10689a9b7648dced"
     }
   }
 }
