@@ -10,8 +10,8 @@
       "hash": "cfae8dd0de7fed88"
     },
     "krake": {
-      "release": "v0.1.23",
-      "hash": "798273d3f2937330"
+      "release": "v0.1.24",
+      "hash": "3388f9e4d7647a0e"
     },
     "native": {
       "release": "slugify@0.4.1",
